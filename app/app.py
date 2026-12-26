@@ -52,6 +52,10 @@ app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 if not app.config['SECRET_KEY']:
     raise RuntimeError("SECRET_KEY is not set. See 'Configuration' in README.md.")
 
+# Send the session cookie only over HTTPS, and not with other sites' form posts
+app.config['SESSION_COOKIE_SECURE'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+
 # Disable file caching and enable template auto-reloading
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 app.config['TEMPLATES_AUTO_RELOAD'] = True
@@ -61,3 +65,12 @@ app.config['MAX_CONTENT_LENGTH'] = 16 * 1024
 
 # Register blueprints for main and cms routes
 app.register_blueprint(main_bp)
+
+
+@app.after_request
+def set_security_headers(response):
+    """Add browser security headers to every response."""
+    response.headers['Strict-Transport-Security'] = 'max-age=604800'  # one week
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    return response
