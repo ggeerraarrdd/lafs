@@ -4,6 +4,7 @@
 from typing import Tuple, List, Dict
 
 # Third-Party Libraries
+from flask import abort
 from flask import redirect
 from flask import render_template
 from flask import request
@@ -47,12 +48,16 @@ def get_series_data(series_id: int) -> Tuple[Dict, List, List]:
             - series (Dict): Information about the series.
             - schedules (List): List of schedules for the series.
             - series_ids (List): List of all series IDs.
-    """
-    series = get_info_series(series_id)
-    schedules = get_info_schedules(series_id)
-    series_ids = get_info_series_ids()
 
-    return series, schedules, series_ids
+    Raises:
+        NotFound: If the series does not exist or is not displayed (404).
+    """
+    series_ids = get_info_series_ids()
+    visible = {s["series_id"] for s in series_ids if s["series_display"] == "Yes"}
+    if series_id not in visible:
+        abort(404)
+
+    return get_info_series(series_id), get_info_schedules(series_id), series_ids
 
 
 @main_bp.route("/", methods=["GET", "POST"])
@@ -115,21 +120,21 @@ def series_view():
     Returns:
         Response: Flask response object containing a rendered HTML template or a redirect.
     """
-    current_series_id = session["current_series_id"]
+    current_series_id = session.get("current_series_id", 1)
 
     if request.method == "POST":
 
         # Get info of clicked series id
-        series_id = int(request.form.get("series-id"))
+        series_id = request.form.get("series-id", type=int)
 
         if series_id == current_series_id:
             return redirect("/")
 
-        # Update session variable active_series_id
-        session["active_series_id"] = series_id
-
         # Get info on [past] (1) series, (2) schedules, and (3) series ids
         series, schedules, series_ids = get_series_data(series_id)
+
+        # Update session variable active_series_id
+        session["active_series_id"] = series_id
 
         return render_template("index.html",
                                series=series,
@@ -159,14 +164,17 @@ def film_view():
     """
     if request.method == "POST":
         # Get info of [active] series id
-        series_id = request.form.get("series-id")
-        series_id = int(series_id)
+        series_id = request.form.get("series-id", type=int)
 
         # Get film_id of requested film
         film_id = request.form.get("film-id")
 
         # Get info on [past] (1) series, (2) schedules, and (3) series ids
         series, schedules, series_ids = get_series_data(series_id)
+
+        # Only show films that belong to the series
+        if film_id not in {s["id"] for s in schedules}:
+            abort(404)
 
         # Get info of requested film
         film = get_info_film(film_id)
@@ -193,7 +201,7 @@ def location_view():
         Response: Flask response object containing a rendered HTML template.
     """
     # Get info of [active] series id
-    series_id = session["active_series_id"]
+    series_id = session.get("active_series_id", 1)
 
     # Get info on [past] (1) series, (2) schedules, and (3) series ids
     series, schedules, series_ids = get_series_data(series_id)
@@ -218,7 +226,7 @@ def org_view():
         Response: Flask response object containing a rendered HTML template.
     """
     # Get info of [active] series id
-    series_id = session["active_series_id"]
+    series_id = session.get("active_series_id", 1)
 
     # Get info on [past] (1) series, (2) schedules, and (3) series ids
     series, schedules, series_ids = get_series_data(series_id)
