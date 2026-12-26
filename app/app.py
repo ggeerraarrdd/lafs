@@ -8,7 +8,7 @@ installments of LAFS. It preserves and provides access to:
 - Archive of series data and materials
 - Historical venue locations with map visualization
 
-The application is deployed on AWS and can be accessed at https://l-a-f-s.org/.
+The live site is at https://l-a-f-s.org/.
 
 Architecture:
 - Flask web framework with signed-cookie sessions

@@ -1,8 +1,12 @@
-"""Gunicorn settings for the live site
+"""Gunicorn settings for running the site in production
 
 Gunicorn reads this file by itself when started with `gunicorn app.app:app`.
 Local development still uses `flask run`.
 """
+
+
+
+
 
 # Python Standard Library
 import socket
@@ -11,12 +15,21 @@ from threading import Timer
 # Third-Party Libraries
 from dotenv import load_dotenv
 
+
+
+
+
+
+
+
+
+
 load_dotenv(".env")  # `flask run` does this by itself, gunicorn doesn't
 
 bind = "0.0.0.0:5000"
 workers = 2
 threads = 100
-keepalive = 75  # seconds; Lightsail's load balancer closes idle connections at 60
+keepalive = 75  # seconds; many load balancers close idle connections at 60
 accesslog = "-"  # log every request, like `flask run` does
 
 
