@@ -56,5 +56,8 @@ if not app.config['SECRET_KEY']:
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 app.config['TEMPLATES_AUTO_RELOAD'] = True
 
+# Refuse oversized requests; the site's own forms send under 100 bytes
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024
+
 # Register blueprints for main and cms routes
 app.register_blueprint(main_bp)
