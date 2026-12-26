@@ -120,6 +120,9 @@ python3 -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
+# Create a secret key
+python -c "import secrets; open('.env', 'a').write('\nSECRET_KEY=' + secrets.token_hex() + '\n')"
+
 # Run app
 cd app
 flask run
@@ -198,7 +201,7 @@ Before you begin, ensure you have met the following requirements:
     IS_LOGGING=False
 
     # Flask Secret Key
-    SECRET_KEY='192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf'
+    SECRET_KEY='your_secret_key'
 
     # Google Maps API Key
     MAP_API_KEY='your_map_api_key'
@@ -240,10 +243,9 @@ Before you begin, ensure you have met the following requirements:
 
     ```bash
     $ python -c 'import secrets; print(secrets.token_hex())'
-    '192b9bdd22ab9ed4d12e236c78afcb9a393ec15f71bbf5dc987d54727823bcbf'
     ```
 
-    The above is the system default and should only be used for local development. You can generate a new one using the `secrets` module from the Python standard library or using your preferred method.
+    There is no default, so the app won't start until you set one.
 
 ## Usage
 

@@ -49,6 +49,9 @@ app = Flask(__name__)
 # Set secret key for session management
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 
+if not app.config['SECRET_KEY']:
+    raise RuntimeError("SECRET_KEY is not set. See 'Configuration' in README.md.")
+
 # Disable file caching and enable template auto-reloading
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 app.config['TEMPLATES_AUTO_RELOAD'] = True
