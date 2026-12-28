@@ -140,6 +140,7 @@ venv.bak/
 # mkdocs documentation
 /site
 /zite
+/z_*
 
 # mypy
 .mypy_cache/
@@ -174,7 +175,3 @@ cython_debug/
 
 # macOS
 .DS_Store
-
-# Docker
-Dockerfile
-.dockerignore
