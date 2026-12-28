@@ -31,6 +31,7 @@ workers = 2
 threads = 100
 keepalive = 75  # seconds; many load balancers close idle connections at 60
 accesslog = "-"  # log every request, like `flask run` does
+control_socket_disable = True  # not used here
 
 
 def pre_request(worker, req):
