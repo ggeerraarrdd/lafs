@@ -103,6 +103,7 @@ lafs/
 ├── .gitignore
 ├── LICENSE
 ├── README.md
+├── requirements-dev.txt
 └── requirements.txt
 ```
 
@@ -151,7 +152,8 @@ Before you begin, ensure you have met the following requirements:
 
 ### Dependencies
 
-* See `requirements.txt`
+* `requirements.txt` has everything the app needs
+* `requirements-dev.txt` adds the test tools
 
 ### Installation
 
